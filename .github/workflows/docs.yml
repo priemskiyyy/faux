@@ -1,0 +1,61 @@
+name: docs
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "main"
+    paths:
+      - "docs/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "scripts/toAnchor.mjs"
+      - ".github/actions/setup/**"
+      - ".github/workflows/docs.yml"
+
+permissions:
+  contents: read
+
+# Let a running deployment finish. One more waits behind it.
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+# A private repository gets no site on the current plan. `pnpm check` builds it on every run, and from here it goes out once the repository is public.
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # Each page says when it was changed last.
+          fetch-depth: 0
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm build:docs
+        env:
+          DOCS_SITE_URL: https://priemskiyyy.github.io/faux/
+
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
