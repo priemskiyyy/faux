@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+  - packages/adapters/*
+  - proof
+  - tools/*
+
+# A release younger than a day is not installed, so a compromised publish has
+# time to be caught before it reaches this workspace.
+minimumReleaseAge: 1440
+
+allowBuilds:
+  esbuild: true
+
+# VitePress 1 asks for Vite 5, which gets no more repairs. This is only about the docs.
+overrides:
+  vitepress>vite: 6.4.6

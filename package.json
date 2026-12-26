@@ -1,0 +1,43 @@
+{
+  "name": "faux-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/**' build",
+    "format": "prettier --write .",
+    "lint:prettier": "prettier --check .",
+    "lint:typescript": "tsc --noEmit && pnpm -r lint:typescript",
+    "lint:eslint": "eslint . --max-warnings 0",
+    "lint:skills": "intent maintainer validate",
+    "lint:words": "node scripts/verify-words.mjs",
+    "test:lint": "node scripts/verify-lint-rules.mjs",
+    "test:contracts": "node scripts/verify-contracts.mjs",
+    "test:any": "node scripts/verify-no-any.mjs",
+    "test:scale": "node scripts/verify-type-scale.mjs",
+    "test:unit": "vitest run",
+    "test:mutation": "node scripts/mutate.mjs",
+    "test:package": "node scripts/verify-packages.mjs",
+    "dev:docs": "vitepress dev docs",
+    "build:docs": "vitepress build docs",
+    "verify:docs": "node scripts/verify-docs.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@tanstack/intent": "0.5.7",
+    "@types/node": "22.20.8",
+    "eslint": "9.39.5",
+    "prettier": "3.10.3",
+    "publint": "0.3.25",
+    "tsdown": "0.23.11",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitepress": "1.6.4",
+    "vitest": "5.1.2"
+  }
+}
