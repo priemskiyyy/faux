@@ -1,0 +1,56 @@
+{
+  "name": "@priemskiyyy/faux-effect",
+  "version": "0.1.0",
+  "description": "The Effect reader for Faux: fake data from your Effect 4 schemas.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/faux.git",
+    "directory": "packages/adapters/effect"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/faux/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/faux": ">=0.1.0-0 <0.2.0-0",
+    "effect": ">=4.1.4 <5"
+  },
+  "devDependencies": {
+    "@priemskiyyy/faux": "workspace:*",
+    "effect": "4.2.1"
+  },
+  "keywords": [
+    "effect",
+    "effect-schema",
+    "fake-data",
+    "test-data",
+    "fixtures",
+    "typescript",
+    "faux",
+    "adapter"
+  ],
+  "homepage": "https://github.com/priemskiyyy/faux"
+}
