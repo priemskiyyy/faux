@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist
+docs/.vitepress/cache
+node_modules
+.idea
+.artifacts
