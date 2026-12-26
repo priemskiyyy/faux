@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: What Faux can guess, and what it cannot
+    url: https://github.com/priemskiyyy/faux/blob/main/docs/kinds.md
+    about: Look here first when a schema gets no value or an odd one.

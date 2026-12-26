@@ -1,0 +1,31 @@
+name: Bug report
+description: Something wrong came out, or nothing at all.
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: What came out, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: The smallest schemas that show it, the setup of `new Faux`, and the call. The same seed gives the same values, so this is all that is needed.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: The Faux packages, Zod or Effect, TypeScript, and Node.
+    validations:
+      required: true
+  - type: textarea
+    id: explained
+    attributes:
+      label: Where the ids lead
+      description: For an id that leads nowhere or to somebody else, what `faux.explain(YourSchema)` gives.
