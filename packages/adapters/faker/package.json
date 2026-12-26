@@ -1,0 +1,55 @@
+{
+  "name": "@priemskiyyy/faux-faker",
+  "version": "0.1.0",
+  "description": "Real looking values for Faux from the Faker you pass in, in the language you want.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/faux.git",
+    "directory": "packages/adapters/faker"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/faux/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/faux": ">=0.1.0-0 <0.2.0-0",
+    "@faker-js/faker": ">=9 <11"
+  },
+  "devDependencies": {
+    "@priemskiyyy/faux": "workspace:*",
+    "@faker-js/faker": "10.6.0"
+  },
+  "keywords": [
+    "faker",
+    "fake-data",
+    "test-data",
+    "fixtures",
+    "typescript",
+    "faux",
+    "adapter"
+  ],
+  "homepage": "https://github.com/priemskiyyy/faux"
+}
