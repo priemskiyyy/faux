@@ -1,0 +1,19 @@
+:root {
+  --vp-c-brand-1: #15803d;
+  --vp-c-brand-2: #16a34a;
+  --vp-c-brand-3: #15803d;
+  --vp-c-brand-soft: rgb(22 163 74 / 14%);
+}
+
+.dark {
+  --vp-c-brand-1: #86efac;
+  --vp-c-brand-2: #bbf7d0;
+  --vp-c-brand-3: #16a34a;
+  --vp-c-brand-soft: rgb(134 239 172 / 16%);
+}
+
+/* A wide table scrolls inside of the page and does not stretch it. */
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+}
