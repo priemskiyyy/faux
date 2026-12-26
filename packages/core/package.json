@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/faux",
+  "version": "0.1.0",
+  "description": "Fake data from the schemas you already have: always valid, readable, connected, and the same on every run.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/faux.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/faux/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit"
+  },
+  "keywords": [
+    "fake-data",
+    "test-data",
+    "fixtures",
+    "factory",
+    "seed",
+    "mock",
+    "schema",
+    "standard-schema",
+    "typescript",
+    "faux",
+    "tanstack-intent"
+  ],
+  "homepage": "https://github.com/priemskiyyy/faux"
+}
