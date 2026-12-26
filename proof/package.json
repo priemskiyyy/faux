@@ -1,0 +1,23 @@
+{
+  "name": "@priemskiyyy/faux-proof",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit && ../tools/typescript-7/node_modules/.bin/tsc --noEmit"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "10.6.0",
+    "@priemskiyyy/faux": "workspace:*",
+    "@priemskiyyy/faux-effect": "workspace:*",
+    "@priemskiyyy/faux-faker": "workspace:*",
+    "@priemskiyyy/faux-zod": "workspace:*",
+    "arktype": "3.0.11",
+    "effect": "4.2.1",
+    "effect-oldest": "npm:effect@4.1.4",
+    "fast-check": "4.10.2",
+    "valibot": "1.6.0",
+    "zod": "4.6.7",
+    "zod-oldest": "npm:zod@3.25.76"
+  }
+}
