@@ -1,0 +1,63 @@
+name: nightly
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: Random packages for each law and each library
+        default: "1000"
+  schedule:
+    # Away from the full hour, when many others start.
+    - cron: "23 2 * * *"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+# A copy of this repository does not pay for the same nights.
+jobs:
+  random:
+    name: random packages against every law
+    if: github.repository == 'priemskiyyy/faux'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # Other packages every night. The number of the run is the seed, so a failure can be repeated with the same command.
+      # 1,000 for each law and library take about half an hour on four cores. 2,500 took longer than the limit.
+      - name: Random packages against every law
+        run: pnpm vitest run --project newest proof/src/packages
+        env:
+          FAUX_PACKAGES: ${{ inputs.packages || '1000' }}
+          FAUX_SEED: ${{ github.run_number }}
+
+  scenes:
+    name: random scenes and planted mistakes
+    if: github.repository == 'priemskiyyy/faux'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # About 20 minutes on four cores, together with the mistakes.
+      - name: Random histories against the model of a scene
+        run: pnpm vitest run --project newest proof/src/model
+        env:
+          FAUX_SCENES: "50000"
+          FAUX_SEED: ${{ github.run_number }}
+
+      - name: Planted mistakes, every one noticed
+        run: pnpm test:mutation
