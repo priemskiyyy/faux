@@ -1,0 +1,12 @@
+node_modules/
+# Local notes.
+/tasks/
+.idea/
+.DS_Store
+.env
+.env.*
+!.env.example
+dist/
+docs/.vitepress/cache/
+*.tgz
+.artifacts/
