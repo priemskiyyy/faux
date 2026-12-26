@@ -1,0 +1,170 @@
+src/contracts/about.contracts.ts
+  a line has no id
+    TS2322 Type 'ZodObject<{ product: ZodString; price: ZodNumber; count: ZodNumber; }, $strip>' is not assignable to type 'Schema<{ id: string; }> | undefined'.
+      Property 'id' is missing in type '{ product: string; price: number; count: number; }' but required in type '{ id: string; }'.
+  a customer is not a number
+    TS2322 Type 'ZodObject<{ id: ZodString; name: ZodString; email: ZodEmail; }, $strip>' is not assignable to type 'Schema<{ id: number; }> | undefined'.
+      Type 'string' is not assignable to type 'number'.
+  a note has no such field [names custmer]
+    TS2353 Object literal may only specify known properties, and 'custmer' does not exist in type '{ id?: Schema<{ id: string; }>; stars?: Schema<{ id: number; }>; customerId?: Schema<{ id: string; }>; }'.
+  stars are a number
+    TS2322 Type '() => string' is not assignable to type 'number | ((made: { id: string; customerId: string; stars: number; }, tools: Tools) => number) | undefined'.
+      Type 'string' is not assignable to type 'number'.
+  a price is a number
+    TS2322 Type '() => string' is not assignable to type '(tools: Tools) => number'.
+      Type 'string' is not assignable to type 'number'.
+  it is called links
+    TS2561 Object literal may only specify known properties, but 'link' does not exist in type 'Knowledge<{ id: string; customerId: string; stars: number; }>'. Did you mean to write 'links'?
+  this id is a number
+    TS2322 Type 'ZodObject<{ id: ZodNumber; }, $strip>' is not assignable to type 'Schema<{ id: string | undefined; }> | undefined'.
+      Type 'number' is not assignable to type 'string'.
+  a customer has another brand
+    TS2322 Type 'ZodObject<{ id: ZodString; name: ZodString; email: ZodEmail; }, $strip>' is not assignable to type 'Schema<{ id: string & $brand<"TagId">; }> | undefined'.
+      Type 'string' is not assignable to type '$brand<"TagId">'.
+src/contracts/libraries.contracts.ts
+  Valibot: a wrong color [names "RED" "BLUE"]
+    TS2769 No overload matches this call.
+      Type '"GREEN"' is not assignable to type '"RED" | "BLUE" | undefined'.
+  ArkType: a wrong kind [names "CAT" "DOG"]
+    TS2769 No overload matches this call.
+      Type '"COW"' is not assignable to type '"CAT" | "DOG" | undefined'.
+  Zod Mini: a wrong size [names "S" "L"]
+    TS2769 No overload matches this call.
+      Type '"M"' is not assignable to type '"S" | "L" | undefined'.
+  Effect: a wrong mood [names "GOOD" "BAD"]
+    TS2769 No overload matches this call.
+      Type '"SAD"' is not assignable to type '"GOOD" | "BAD" | undefined'.
+  Effect: a plain text is not a person's id
+    TS2769 No overload matches this call.
+      Type 'string' is not assignable to type 'Brand<"PersonId">'.
+src/contracts/lists.contracts.ts
+  a number is no tag
+    TS2769 No overload matches this call.
+      Type 'number' is not assignable to type 'string'.
+  one is missing
+    TS2769 No overload matches this call.
+      Source has 1 element(s) but target requires 2.
+  nothing that JSON can say
+    TS2769 No overload matches this call.
+      Index signature for type 'string' is missing in type 'Date'.
+  a list is no set
+    TS2769 No overload matches this call.
+      Type 'string[]' is missing the following properties from type 'Set<string>': add, clear, delete, has, and 2 more.
+  a list is no record
+    TS2769 No overload matches this call.
+      Index signature for type 'string' is missing in type 'number[]'.
+src/contracts/narrow.contracts.ts
+  an open one has no receipt, and you said that it is open
+    TS2339 Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+  a note does not say which one it is
+    TS2339 Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+      Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+  it may be undefined, and then it says nothing
+    TS2339 Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+      Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+  any of them can be in there
+    TS2339 Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+      Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+  the last one wins
+    TS2339 Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+  a typo beside a status [names custmer]
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, but 'custmer' does not exist in type '{ status?: "PAID" | un ... fined; placed?: { at?: Date | undefined; } | undefined; note?: string | undefined; }'. Did you mean to write 'customer'?
+  a typo deep inside, beside a status [names nam]
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, but 'nam' does not exist in type '{ id?: string | undefined; name?: string | undefined; }'. Did you mean to write 'name'?
+  a typo in a list, beside a status [names prise]
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, but 'prise' does not exist in type '{ product?: string | undefined; price?: number | undefined; count?: number | undefined; }'. Did you mean to write 'price'?
+  a typo in the first of two changes [names nte]
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, but 'nte' does not exist in type '{ status?: "OPEN" | undefi ... undefined; placed?: { at?: Date | undefined; } | undefined; note?: string | undefined; }'. Did you mean to write 'note'?
+src/contracts/overrides.contracts.ts
+  a typo in a status [names "OPEN" "PAID" "REFUNDED"]
+    TS2769 No overload matches this call.
+      Type '"PAYED"' is not assignable to type '"OPEN" | "PAID" | "REFUNDED" | undefined'.
+  a typo in a status, in many [names "OPEN" "PAID" "REFUNDED"]
+    TS2769 No overload matches this call.
+      Type '"PAYED"' is not assignable to type '"OPEN" | "PAID" | "REFUNDED" | undefined'.
+  a typo in the smallest [names "OPEN" "PAID" "REFUNDED"]
+    TS2769 No overload matches this call.
+      Type '"PAYED"' is not assignable to type '"OPEN" | "PAID" | "REFUNDED" | undefined'.
+  a typo in the largest [names "OPEN" "PAID" "REFUNDED"]
+    TS2769 No overload matches this call.
+      Type '"PAYED"' is not assignable to type '"OPEN" | "PAID" | "REFUNDED" | undefined'.
+  a typo in a broken one [names "OPEN" "PAID" "REFUNDED"]
+    TS2769 No overload matches this call.
+      Type '"PAYED"' is not assignable to type '"OPEN" | "PAID" | "REFUNDED" | undefined'.
+  a typo in the second change [names "OPEN" "PAID" "REFUNDED"]
+    TS2769 No overload matches this call.
+      Type '"PAYED"' is not assignable to type '"OPEN" | "PAID" | "REFUNDED" | undefined'.
+  a typo in a nested name [names nam]
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, but 'nam' does not exist in type '{ id?: string | undefined; name?: string | undefined; }'. Did you mean to write 'name'?
+  a typo in a list [names prise]
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, but 'prise' does not exist in type '{ product?: string | undefined; price?: number | undefined; count?: number | undefined; }'. Did you mean to write 'price'?
+  a typo in what a function gives [names nam]
+    TS2769 No overload matches this call.
+      Argument of type '() => { customer: { nam: string; }; }' is not assignable to parameter of type '{ status?: "O ... | undefined; total?: number | undefined; placed?: { at?: Date | undefined; } | undefined; note?: string | undefined; }'.
+  a function gives a wrong status
+    TS2769 No overload matches this call.
+      Argument of type '() => { status: "PAYED"; }' is not assignable to parameter of type '{ status?: "OPEN" | unde ... | undefined; total?: number | undefined; placed?: { at?: Date | undefined; } | undefined; note?: string | undefined; }'.
+  an open order has no receipt [names receipt]
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'receipt' does not exist in type '{ status?: "OPEN" | un ... | undefined; total?: number | undefined; placed?: { at?: Date | undefined; } | undefined; note?: string | undefined; }'.
+  a function comes last
+    TS2769 No overload matches this call.
+      Argument of type '() => { note: string; }' is not assignable to parameter of type '{ status?: "OPEN" | undefin ... | undefined; total?: number | undefined; placed?: { at?: Date | undefined; } | undefined; note?: string | undefined; }'.
+  half a date
+    TS2769 No overload matches this call.
+      Type '{ getTime: () => number; }' is missing the following properties from type 'Date': toDateString, toTimeString, toLocaleDateString, toLocaleTimeString, and 36 more.
+  not a schema
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'id' does not exist in type 'Schema'.
+  how many is a number
+    TS2769 No overload matches this call.
+      Argument of type '{ status: string; }' is not assignable to parameter of type 'number'.
+  the second one of a pair is a text
+    TS2769 No overload matches this call.
+      Type 'number' is not assignable to type 'string'.
+  half a pair
+    TS2769 No overload matches this call.
+      Source has 1 element(s) but target requires 2.
+src/contracts/results.contracts.ts
+  an open order has no receipt
+    TS2339 Property 'receipt' does not exist on type '{ status: "OPEN"; id: string; customer: { id: string; name: string; ... product: string; price: number; count: number; }[]; total: number; placed: { at: Date; }; note?: string | undefined; }'.
+  a note has no list of values [names "status"]
+    TS2769 No overload matches this call.
+      Argument of type '"note"' is not assignable to parameter of type '"status"'.
+  a typo in a reason [names "BROKEN" "LATE"]
+    TS2769 No overload matches this call.
+      Type '"LAT"' is not assignable to type '"BROKEN" | "LATE" | undefined'. Did you mean '"LATE"'?
+  a typo in what is shared [names "OPEN" "PAID" "REFUNDED"]
+    TS2769 No overload matches this call.
+      Type '"PAYED"' is not assignable to type '"OPEN" | "PAID" | "REFUNDED" | undefined'.
+  a typo in the name of what is shared
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, but 'nam' does not exist in type '{ id?: string | undefined; name?: string | undefined; email?: string | undefined; }'. Did you mean to write 'name'?
+  a customer has no broken status
+    TS2339 Property 'status' does not exist on type '{ id?: unknown; name?: unknown; email?: unknown; }'.
+  nobody knows what is in a row
+    TS2571 Object is of type 'unknown'.
+src/contracts/setup.contracts.ts
+  without a reader, nobody knows what a schema is
+    TS1360 Type '{ from: typeof shop; }' does not satisfy the expected type 'FauxOptions'.
+      Property 'read' is missing in type '{ from: typeof shop; }' but required in type 'FauxOptions'.
+  a wrong code
+    TS2322 Type '"NOPE"' is not assignable to type 'FauxErrorCode'.
+src/contracts/testing.contracts.ts
+  the Faux is missing, and with it all that about says
+    TS2345 Argument of type '{ test: TestAPI; from: typeof shop; }' is not assignable to parameter of type 'SweepOptions'.
+      Property 'faux' is missing in type '{ test: TestAPI; from: typeof shop; }' but required in type 'SweepOptions'.
+  a number holds no schemas
+    TS2322 Type 'number' is not assignable to type 'NonNullable<object | object[] | undefined>'.
+  the samples are missing
+    TS2345 Argument of type '{ test: TestAPI; read: Reader; }' is not assignable to parameter of type 'TestReaderOptions'.
+      Property 'samples' is missing in type '{ test: TestAPI; read: Reader; }' but required in type 'TestReaderOptions'.
+  the id of a folder is a text [names 'number' 'string']
+    TS2322 Type 'ZodObject<{ id: ZodNumber; parent: ZodNullable<ZodString>; }, $strip>' is not assignable to type 'Schema<{ id: string; parent: string | null; }>'.
+      Type 'number' is not assignable to type 'string'.
