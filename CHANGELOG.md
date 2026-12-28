@@ -1,8 +1,6 @@
 # Changelog
 
-Nothing has been published yet.
-
-## @priemskiyyy/faux 0.1.0 - Unreleased
+## @priemskiyyy/faux 0.1.0 - 2026-12-28
 
 - `make`, `make.many`, `make.every`, `make.smallest`, `make.largest`, `make.broken`, `share` and `made`, in a scene for each test. What you say decides the type: `make(Order, { status: "PAID" }).receipt` compiles.
 - `about` for what a schema cannot say, `explain` and `unclear` for whose an id is, and `FauxError` with a `code` to branch on.
@@ -12,14 +10,14 @@ Nothing has been published yet.
 - `@priemskiyyy/faux/testing`: `sweep` for every schema of a package, and `testReader` for a reader of your own.
 - A skill for coding agents, `make-test-data`.
 
-## @priemskiyyy/faux-zod 0.1.0 - Unreleased
+## @priemskiyyy/faux-zod 0.1.0 - 2026-12-28
 
 - The reader for Zod 4, from 3.25.76 on, and Zod Mini.
 
-## @priemskiyyy/faux-effect 0.1.0 - Unreleased
+## @priemskiyyy/faux-effect 0.1.0 - 2026-12-28
 
 - The reader for Effect 4, from 4.1.4 on.
 
-## @priemskiyyy/faux-faker 0.1.0 - Unreleased
+## @priemskiyyy/faux-faker 0.1.0 - 2026-12-28
 
 - Real looking values from the Faker you pass in, in its language. A name fits who has it.
