@@ -482,6 +482,7 @@ export class Links {
       said: {},
       wish,
       needs: [],
+      // As they are, they show too much or too little, although all that is wished for may be in them.
       isRight: () => false,
       isWanted: true,
       isFirm: false,

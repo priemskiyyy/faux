@@ -9,7 +9,7 @@ You need none of this to use Faux. It is for whoever changes it, and for whoever
 ## What must stay true
 
 1. What Faux gives is always valid. If it cannot be, it throws and says why.
-2. The same seed gives the same data, everywhere and always. Nothing reads a clock or `Math.random`.
+2. In one version of Faux, the same seed gives the same data, everywhere and always. Nothing reads a clock or `Math.random`. A version that gives other data says so in the changelog.
 3. One more field in a schema changes no other field. One more link also makes one more row, so the numbers of the rows after it can move.
 4. Readable first: `order-1`, `customer 1`, `person1@example.test`.
 5. An id belongs to somebody, and that one is made too.
