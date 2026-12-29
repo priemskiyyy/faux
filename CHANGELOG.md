@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/faux 0.1.1 - Unreleased
+
+- With Effect, `customerId` in a `Schema.Option` or a `Schema.Redacted` stays the id of the `customer` next to it, also when a later version has to show somebody else. Such an id is now filled after the parts next to it, as every other id was before. So the same seed can give other rows, or the same ones in another order, where a schema has such an id. With Zod this is only so for a `z.set()` of at most one id.
+
 ## @priemskiyyy/faux 0.1.0 - 2026-12-28
 
 - `make`, `make.many`, `make.every`, `make.smallest`, `make.largest`, `make.broken`, `share` and `made`, in a scene for each test. What you say decides the type: `make(Order, { status: "PAID" }).receipt` compiles.

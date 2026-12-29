@@ -2,7 +2,7 @@ import { about, Faux, FauxError } from "@priemskiyyy/faux";
 import type { Scene } from "@priemskiyyy/faux";
 import { effect } from "@priemskiyyy/faux-effect";
 import { zod } from "@priemskiyyy/faux-zod";
-import { Option, Schema } from "effect";
+import { Option, Redacted, Schema } from "effect";
 import * as shop from "src/sample/shop";
 import { describe, expect, test } from "vitest";
 import { z } from "zod/v4";
@@ -1394,6 +1394,100 @@ describe("an id and the part next to it that is named alike are the same one", (
       personId: bob.id,
       person: bob,
     });
+  });
+
+  describe("when the one who was there has no name any more, whatever is around the id", () => {
+    const ZodId = z.string();
+    const EffectId = Schema.String.pipe(Schema.brand("GuestId"));
+
+    const ZodGuest = z.object({ id: ZodId, name: z.string().nullable() });
+
+    const EffectGuest = Schema.Struct({
+      id: EffectId,
+      name: Schema.NullOr(Schema.String),
+    });
+
+    const withZod = Object.entries({
+      nothing: ZodId,
+      optional: ZodId.optional(),
+      nullable: ZodId.nullable(),
+      nullish: ZodId.nullish(),
+      default: ZodId.default("guest-0"),
+      prefault: ZodId.prefault("guest-0"),
+      catch: ZodId.catch("guest-0"),
+      readonly: ZodId.readonly(),
+      brand: ZodId.brand("GuestId"),
+      lazy: z.lazy(() => ZodId),
+      pipe: ZodId.pipe(ZodId),
+    }).map(([name, guestId]) => {
+      const guest = ZodGuest.extend({ name: z.string() });
+      const Visit = z.object({ id: z.string(), guestId, guest });
+      const from = { ZodId, Guest: ZodGuest, Visit };
+
+      return {
+        name: `Zod, ${name}`,
+        Guest: ZodGuest,
+        Visit,
+        faux: new Faux({ read: zod(), from }),
+      };
+    });
+
+    const withEffect = Object.entries({
+      nothing: EffectId,
+      optional: Schema.optional(EffectId),
+      optionalKey: Schema.optionalKey(EffectId),
+      mutableKey: Schema.mutableKey(EffectId),
+      NullOr: Schema.NullOr(EffectId),
+      UndefinedOr: Schema.UndefinedOr(EffectId),
+      NullishOr: Schema.NullishOr(EffectId),
+      Option: Schema.Option(EffectId),
+      OptionFromNullOr: Schema.OptionFromNullOr(EffectId),
+      "Option in an Option": Schema.Option(Schema.Option(EffectId)),
+      Redacted: Schema.Redacted(EffectId),
+    }).map(([name, guestId]) => {
+      const guest = Schema.Struct({ id: EffectId, name: Schema.String });
+      const Visit = Schema.Struct({ id: Schema.String, guestId, guest });
+      const from = { EffectId, Guest: EffectGuest, Visit };
+
+      return {
+        name: `Effect, ${name}`,
+        Guest: EffectGuest,
+        Visit,
+        faux: new Faux({ read: effect(), from }),
+      };
+    });
+
+    /** What is in there, or nothing where it is empty. */
+    const open = (id: unknown): unknown => {
+      if (Option.isOption(id)) {
+        return open(Option.getOrUndefined(id));
+      }
+
+      return (Redacted.isRedacted(id) ? Redacted.value(id) : id) ?? undefined;
+    };
+
+    test.each([...withZod, ...withEffect])(
+      "$name",
+      ({ faux, Guest, Visit }) => {
+        const seen = new Set<unknown>();
+
+        for (let seed = 0; seed < 20; seed += 1) {
+          const { make } = faux.scene({ seed });
+          const visit = make(Visit);
+
+          make(Guest, visit.guest, { name: null });
+
+          const { guestId, guest } = make(Visit, visit);
+
+          expect(guest.id).not.toBe(visit.guest.id);
+          expect([undefined, guest.id]).toContain(open(guestId));
+          seen.add(open(guestId));
+        }
+
+        // It is there at least sometimes.
+        expect([...seen]).not.toEqual([undefined]);
+      },
+    );
   });
 
   test("and whoever is named otherwise stays", () => {

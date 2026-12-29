@@ -3,6 +3,7 @@ import type { Trace } from "src/types/internal/Trace";
 import type { Shape } from "src/types/Shape";
 import { findId } from "src/utils/internal/findId";
 import { isIdShape } from "src/utils/internal/isIdShape";
+import { listInside } from "src/utils/internal/listInside";
 import type { Registry } from "src/utils/internal/Registry";
 
 const toTrace = (row: Entity): Trace => ({
@@ -143,11 +144,11 @@ export class View {
 
   /** Also where it may be nobody. */
   isIdOfOther(shape: Shape, field: string): boolean {
-    if (shape.is === "union" && !isIdShape(shape)) {
-      return shape.of.some((one) => this.isIdOfOther(one, field));
+    if (isIdShape(shape)) {
+      return this.findOwner(shape, field) !== null;
     }
 
-    return isIdShape(shape) && this.findOwner(shape, field) !== null;
+    return listInside(shape).some((one) => this.isIdOfOther(one, field));
   }
 
   getNeeds(owner: Entity, shape: Shape) {
