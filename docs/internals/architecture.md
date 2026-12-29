@@ -109,7 +109,7 @@ An order shows `customer: { id, name }`. That is a part, and the customer is the
 - The same one looks the same in all places, also when only the last place needs a name.
 - `customerId` and `customer` next to each other are the same one, now and in every later version. The words in their names say so. `fromId` and `toId` may be the same one, but only by chance, so a later version changes one of them alone.
 - Where one of the two says that nobody is there, with `null`, an empty option or a word such as `"unassigned"`, so does the other one, if it can. An optional one may still be missing next to somebody who is there.
-- Whoever cannot be there any more is replaced, and every row that shows them gets a new version.
+- Whoever cannot be there any more is replaced, and every row that shows them gets a new version. So does a row that shows somebody as they were, also where something was only taken away from them.
 
 ## Known limits
 

@@ -1683,12 +1683,22 @@ export class Filler {
       Object.hasOwn(row, name) ||
       findFields(owner.shape, name).length > 0;
 
-    const kept = Object.entries(before).filter(
-      ([name]) =>
-        !isOfRow(name) ||
-        !linked.isKnown(name) ||
-        !this.#judge.canHoldIn(shape, name, row[name]),
+    const isOwn = ([name]: [string, unknown]) =>
+      !isOfRow(name) ||
+      !linked.isKnown(name) ||
+      !this.#judge.canHoldIn(shape, name, row[name]);
+
+    const known = Object.entries(before);
+    const kept = known.filter(isOwn);
+
+    // Asked from the earlier version, because what was taken away since is in nothing that is said now.
+    const isChanged = known.some(
+      (entry) => !isOwn(entry) && !isPartOf(entry[1], row[entry[0]]),
     );
+
+    if (isOld && isChanged) {
+      this.#links.noteChange(place);
+    }
 
     const value = this.#fillPart(shape, {
       ...task,
@@ -1720,7 +1730,10 @@ export class Filler {
 
     const others = Object.entries(value).filter(
       ([name, one]) =>
-        isOfRow(name) && linked.isKnown(name) && !isPartOf(one, row[name]),
+        isOfRow(name) &&
+        linked.isKnown(name) &&
+        (!isPartOf(one, row[name]) ||
+          this.#links.isMoved(atField(place, name))),
     );
 
     const isLater = ([name, one]: [string, unknown]) =>

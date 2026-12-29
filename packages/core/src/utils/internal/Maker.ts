@@ -506,7 +506,11 @@ export class Maker {
     const entry = this.ledger.find(entity, id);
     const before = entry ?? this.#findEarlier(entity, id);
     const isRight = before !== null && isMeeting(before.value, needs);
-    const isDone = isRight && isPartOf({ ...wish, ...said }, before.value);
+
+    const isDone =
+      isRight &&
+      options.isRight(before.value) &&
+      isPartOf({ ...wish, ...said }, before.value);
 
     if (entry !== null && isDone) {
       return toWhole(entry);

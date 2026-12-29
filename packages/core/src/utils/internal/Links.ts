@@ -71,7 +71,7 @@ export class Links {
   #linked = new Map<Entity, Map<string, unknown>>();
   /** `customerId` and `customer` next to each other are the same one, whoever else is in this fake. */
   #bonds = new Map<Entity, Map<string, unknown>>();
-  /** Where somebody else is now than in the earlier version, or in the row that this is a part of. */
+  /** Where somebody else is now than in the earlier version, or in the row that this is a part of, or where they are not like that any more. */
   #moved: string[] = [];
   /** How often somebody else came only so that two are not the same. */
   #parted = 0;
@@ -282,7 +282,7 @@ export class Links {
     return [owner];
   }
 
-  /** Whether somebody else is there now, here or further inside. */
+  /** Whether somebody is there now who was not, or not like that, here or further inside. */
   isMoved({ path }: Place) {
     return this.#moved.some(
       (one) => one === path || one.startsWith(`${path}.`),
@@ -296,7 +296,12 @@ export class Links {
       return;
     }
 
-    this.#moved.push(place.path);
+    this.noteChange(place);
+  }
+
+  /** Whoever stands here is not what an earlier version, or the row around it, says of them. */
+  noteChange({ path }: Place) {
+    this.#moved.push(path);
     this.#place.ledger.onUndo(() => this.#moved.pop());
   }
 
@@ -477,7 +482,7 @@ export class Links {
       said: {},
       wish,
       needs: [],
-      isRight: () => true,
+      isRight: () => false,
       isWanted: true,
       isFirm: false,
       taken: [],
