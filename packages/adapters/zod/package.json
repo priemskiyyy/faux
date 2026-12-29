@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/faux-zod",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The Zod reader for Faux: fake data from your Zod 4 schemas.",
   "type": "module",
   "license": "MIT",

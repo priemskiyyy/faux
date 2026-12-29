@@ -1,9 +1,21 @@
 # Changelog
 
-## @priemskiyyy/faux 0.1.1 - Unreleased
+## @priemskiyyy/faux 0.1.1 - 2026-12-30
 
 - With Effect, `customerId` in a `Schema.Option` or a `Schema.Redacted` stays the id of the `customer` next to it, also when a later version has to show somebody else. Such an id is now filled after the parts next to it, as every other id was before. So the same seed can give other rows, or the same ones in another order, where a schema has such an id. With Zod this is only so for a `z.set()` of at most one id.
 - A row that shows somebody gets a new version, too, when something was only taken away from them. Before, a shop still had the note of a product that has none any more, while the sale that shows the shop had it right.
+
+## @priemskiyyy/faux-zod 0.1.1 - 2026-12-30
+
+- Nothing new here. All packages have the same version.
+
+## @priemskiyyy/faux-effect 0.1.1 - 2026-12-30
+
+- Nothing new here. All packages have the same version.
+
+## @priemskiyyy/faux-faker 0.1.1 - 2026-12-30
+
+- Nothing new here. All packages have the same version.
 
 ## @priemskiyyy/faux 0.1.0 - 2026-12-28
 
