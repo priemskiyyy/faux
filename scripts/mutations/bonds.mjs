@@ -90,6 +90,14 @@ export const bonds = [
     tests: [LATER],
   },
   {
+    why: "an id in an option is there before the part that says who it is",
+    file: internal("View"),
+    before: "listInside(shape).some((one) => this.isIdOfOther(one, field))",
+    after:
+      'shape.is === "union" && shape.of.some((one) => this.isIdOfOther(one, field))',
+    tests: [LINKS],
+  },
+  {
     why: "what only the part knows is missing next to an id",
     file: internal("Filler"),
     before: "return isOld;",
@@ -140,7 +148,7 @@ export const bonds = [
   },
   {
     why: "nobody can be in an option",
-    file: internal("Links"),
+    file: internal("listInside"),
     before:
       'shape.is === "list" && shape.wrap !== undefined && shape.most === 1',
     after: "false",

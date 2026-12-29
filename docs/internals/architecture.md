@@ -114,6 +114,7 @@ An order shows `customer: { id, name }`. That is a part, and the customer is the
 ## Known limits
 
 - `customerIds` and `customers` are two lists, and nobody says that they are about the same ones.
+- An id with a brand behind `Schema.suspend` leads to nobody, because Effect does not keep the brand there.
 - An id further inside than the part, as in `info.customerId` and `customer`, is that of somebody else where the first one has less than the part needs, such as no name.
 - Where only a rule in code of the part refuses somebody whose id you said, the part is one of somebody else.
 - Where two need each other, `make.smallest` can have something optional, because the other one shows it.

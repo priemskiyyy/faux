@@ -24,6 +24,7 @@ import { isPlain } from "src/utils/internal/isPlain";
 import { isPossible } from "src/utils/internal/isPossible";
 import { isSame } from "src/utils/internal/isSame";
 import type { Judge } from "src/utils/internal/Judge";
+import { listInside } from "src/utils/internal/listInside";
 import { narrowNeeds } from "src/utils/internal/narrowNeeds";
 import { PATIENCE } from "src/utils/internal/PATIENCE";
 import { toBond } from "src/utils/internal/toBond";
@@ -265,13 +266,10 @@ export class Links {
       return [];
     }
 
-    if (shape.is === "union") {
-      return shape.of.flatMap((one) => this.#listOwners(one, task));
-    }
+    const inside = listInside(shape);
 
-    // An option with somebody in it.
-    if (shape.is === "list" && shape.wrap !== undefined && shape.most === 1) {
-      return this.#listOwners(shape.of, task);
+    if (inside.length > 0) {
+      return inside.flatMap((one) => this.#listOwners(one, task));
     }
 
     const { place, link } = task;
