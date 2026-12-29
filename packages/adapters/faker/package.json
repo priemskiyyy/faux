@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/faux-faker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Real looking values for Faux from the Faker you pass in, in the language you want.",
   "type": "module",
   "license": "MIT",

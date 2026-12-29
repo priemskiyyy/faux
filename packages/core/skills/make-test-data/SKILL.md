@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to ask Faux for data and to say only what the test is about, so that a new field in a schema breaks no test, and every id leads to somebody."
   type: core
   library: "@priemskiyyy/faux"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - priemskiyyy/faux:docs/make.md
   - priemskiyyy/faux:docs/links.md
