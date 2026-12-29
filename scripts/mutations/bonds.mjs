@@ -98,6 +98,27 @@ export const bonds = [
     tests: [LINKS],
   },
   {
+    why: "a row still shows what somebody does not have any more",
+    file: internal("Filler"),
+    before: "if (isOld && isChanged) {",
+    after: "if (false) {",
+    tests: [LATER],
+  },
+  {
+    why: "a row that shows too much is right already",
+    file: internal("Maker"),
+    before: "options.isRight(before.value) &&",
+    after: "",
+    tests: [LATER],
+  },
+  {
+    why: "what only the part has is something that was taken away",
+    file: internal("Filler"),
+    before: "!isOwn(entry) && !isPartOf(entry[1], row[entry[0]])",
+    after: "!isPartOf(entry[1], row[entry[0]])",
+    tests: [LATER],
+  },
+  {
     why: "what only the part knows is missing next to an id",
     file: internal("Filler"),
     before: "return isOld;",

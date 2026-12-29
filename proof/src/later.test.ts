@@ -169,6 +169,69 @@ describe("a row that shows somebody who has another name by now shows the new on
       return make(Sale, { shop: { id }, buyer });
     });
   });
+
+  test("and keeps what the one that shows them does not know", () => {
+    const Product = z.object({
+      id: ProductId,
+      name: z.string(),
+      note: z.string().optional(),
+    });
+
+    // The shelf is nothing of the product, only of the shop that has it.
+    const Shop = z.object({
+      id: ShopId,
+      city: z.string(),
+      product: Product.extend({ shelf: z.int() }),
+    });
+
+    const Card = Shop.pick({ id: true }).extend({
+      product: Product.pick({ id: true, name: true }),
+    });
+
+    const Sale = z.object({ id: z.string(), shop: Card });
+
+    const { make, made } = new Faux({
+      read: zod(),
+      from: { ProductId, ShopId, Product, Shop, Sale },
+    }).scene();
+
+    const product = make(Product, { name: "Lamp", note: "sold out" });
+    const shop = make(Shop, { product });
+    const sale = make(Sale, { shop: { id: shop.id } });
+
+    expect(shop.product.note).toBe("sold out");
+    expect(make(Sale, sale)).toEqual(sale);
+    expect(made(Shop)[0]).toBe(shop);
+
+    make(Product, product, { name: "Lamp 2" });
+
+    expect(make(Sale, sale).shop.product.name).toBe("Lamp 2");
+
+    expect(made(Shop)).toEqual([
+      { ...shop, product: { ...shop.product, name: "Lamp 2" } },
+    ]);
+  });
+
+  test("where they have less by now", () => {
+    const Product = z.object({ id: ProductId, note: z.string().optional() });
+    const Shop = z.object({ id: ShopId, product: Product });
+    const Sale = z.object({ id: z.string(), shop: Shop });
+
+    const { make, made } = new Faux({
+      read: zod(),
+      from: { ProductId, ShopId, Product, Shop, Sale },
+    }).scene();
+
+    const product = make(Product, { note: "sold out" });
+    const sale = make(Sale, { shop: { product } });
+
+    make(Product, product, { note: undefined });
+
+    const { shop } = make(Sale, sale);
+
+    expect(shop.product).toEqual({ id: product.id });
+    expect(made(Shop)).toEqual([shop]);
+  });
 });
 
 test("what is worked out is worked out again", () => {
