@@ -56,7 +56,7 @@ two.make(Order).id; // => "order-1"
 
 Ids count in each scene: `order-1`, `order-2`. A uuid has its kind in the first block and its number in the last one, so the first order is never the first customer, and an id that is a number starts at 1 for every kind.
 
-The same calls give the same data, on every run and every machine. Nothing in Faux reads the clock or rolls dice. For other data, use another seed:
+The same calls give the same data, on every run and every machine. Nothing in Faux reads the clock or rolls dice. Another version of Faux can give other data, and its changelog says so. For other data, use another seed:
 
 ```ts
 const usual = faux.scene().make(Order);
