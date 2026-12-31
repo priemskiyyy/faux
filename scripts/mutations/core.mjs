@@ -188,9 +188,16 @@ export const core = [
   {
     why: "broken leaves the right one in the scene",
     file: internal("Maker"),
-    before: "this.ledger.undo(mark);\n\n    return value;",
+    before: "this.ledger.undo(mark);\n\n      return value;",
     after: "return value;",
     tests: [SCENE, MODEL],
+  },
+  {
+    why: "broken gets only the tries that others have left",
+    file: internal("Maker"),
+    before: 'this.make(entity, given, "usual");\n\n      this',
+    after: 'this.#makeOne(entity, given, "usual");\n\n      this',
+    tests: [STATES],
   },
   {
     why: "a plain text is an id of the only one who has it",
