@@ -280,6 +280,26 @@ describe("one that could not be made", () => {
     expect(() => make(Room)).toThrow("mine");
     expect(made.all()).toEqual([]);
   });
+
+  test("leaves nobody behind when somebody who is there has to do", () => {
+    const Manager = z.object({ id: z.string(), name: z.string() });
+    const city = z.enum(["berlin", "kyiv"]);
+    const Office = z.object({ id: z.string(), city, manager: Manager });
+    const Desk = z.object({ id: z.string(), office: Office });
+
+    const { make, made } = new Faux({
+      read: zod(),
+      from: { Manager, Office, Desk },
+      about: [about(Office, { fields: { id: (office) => office.city } })],
+    }).scene();
+
+    for (let count = 0; count < 5; count += 1) {
+      make(Desk, { office: { city: "kyiv" } });
+    }
+
+    expect(made(Office)).toHaveLength(1);
+    expect(made(Manager)).toHaveLength(1);
+  });
 });
 
 describe("a call that failed", () => {
