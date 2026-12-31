@@ -1,9 +1,21 @@
 # Changelog
 
-## @priemskiyyy/faux 0.1.3 - Unreleased
+## @priemskiyyy/faux 0.1.3 - 2026-12-31
 
 - A plain object of another JavaScript realm is a plain object. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. `make` threw `REFUSED` for such a part. A whole copy of a made customer did not throw, but `customerId` next to it was the id of somebody else. A finished app never has fakes, so only tests are affected.
 - A Date, a Set and a Map of another realm are refused as before, because Zod and Effect take only their own.
+
+## @priemskiyyy/faux-zod 0.1.3 - 2026-12-31
+
+- Nothing new here. All packages have the same version.
+
+## @priemskiyyy/faux-effect 0.1.3 - 2026-12-31
+
+- Nothing new here. All packages have the same version.
+
+## @priemskiyyy/faux-faker 0.1.3 - 2026-12-31
+
+- Nothing new here. All packages have the same version.
 
 ## @priemskiyyy/faux 0.1.2 - 2026-12-31
 
