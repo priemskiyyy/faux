@@ -141,21 +141,14 @@ export class Maker {
 
   /** What `make` would give, and nothing of it stays. */
   look(entity: Entity, given: unknown[]) {
-    const mark = this.ledger.mark();
+    return this.keepAll(() => {
+      const mark = this.ledger.mark();
+      const { value } = this.make(entity, given, "usual");
 
-    const { value } = this.#build(entity, {
-      given,
-      refused: new Map(),
-      asked: new Set(),
-      isFirm: false,
-      before: null,
-      mode: "usual",
-      salt: "",
+      this.ledger.undo(mark);
+
+      return value;
     });
-
-    this.ledger.undo(mark);
-
-    return value;
   }
 
   /** From now on, whatever belongs to one of its kind belongs to this one. A part stands for the one that it is a part of. */

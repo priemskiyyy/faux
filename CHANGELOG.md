@@ -1,5 +1,10 @@
 # Changelog
 
+## @priemskiyyy/faux 0.1.2 - Unreleased
+
+- Each `make.broken` has as many tries as every other call. Before, it went on with what the calls before it had left. After some of them in one scene, it could throw `REFUSED` where nothing was wrong, or give other values than the first one did. So the same seed can give other ones there now.
+- What you change in place in a made row, such as a tag that you add to its set, also counts after a `make.broken` that showed this row. Before, the next one that you made showed the row as it was.
+
 ## @priemskiyyy/faux 0.1.1 - 2026-12-30
 
 - With Effect, `customerId` in a `Schema.Option` or a `Schema.Redacted` stays the id of the `customer` next to it, also when a later version has to show somebody else. Such an id is now filled after the parts next to it, as every other id was before. So the same seed can give other rows, or the same ones in another order, where a schema has such an id. With Zod this is only so for a `z.set()` of at most one id.

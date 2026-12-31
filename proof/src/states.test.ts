@@ -142,6 +142,52 @@ describe("broken", () => {
       "receipt",
     );
   });
+
+  test("the last of many is the same as the first one", () => {
+    const GuestId = z.string();
+    const KeyId = z.string();
+    const night = z.int().min(1).max(30);
+
+    const Stay = z
+      .object({ from: night, to: night })
+      .refine(({ from, to }) => from <= to);
+
+    const Guest = z.object({
+      id: GuestId,
+      stay: Stay,
+      keys: z.array(z.object({ id: KeyId })).min(1),
+    });
+
+    const Room = z.object({ id: z.string(), guest: Guest });
+    const Key = z.object({ id: KeyId, room: Room });
+    const hotel = new Faux({ read: zod(), from: { Guest, Room, Key } });
+
+    for (let seed = 0; seed < 10; seed += 1) {
+      const { make } = hotel.scene({ seed });
+
+      for (const schema of [Guest, Room]) {
+        const first = make.broken(schema);
+
+        for (let count = 2; count <= 20; count += 1) {
+          expect(make.broken(schema)).toEqual(first);
+        }
+      }
+    }
+  });
+
+  test("what you change in a made one after it still counts", () => {
+    const Customer = z.object({ id: z.string(), tags: z.set(z.string()) });
+    const Order = z.object({ id: z.string(), customer: Customer });
+    const from = { Customer, Order };
+    const { make } = new Faux({ read: zod(), from }).scene();
+    const customer = make(Customer, { tags: new Set(["new"]) });
+    const said = { customer: { id: customer.id } };
+
+    make.broken(Order, said);
+    customer.tags.add("vip");
+
+    expect(make(Order, said).customer.tags).toEqual(new Set(["new", "vip"]));
+  });
 });
 
 describe("a state that has a name of its own", () => {
