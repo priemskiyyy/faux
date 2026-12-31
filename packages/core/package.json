@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/faux",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fake data from the schemas you already have: always valid, readable, connected, and the same on every run.",
   "type": "module",
   "license": "MIT",

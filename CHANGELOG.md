@@ -1,9 +1,21 @@
 # Changelog
 
-## @priemskiyyy/faux 0.1.2 - Unreleased
+## @priemskiyyy/faux 0.1.2 - 2026-12-31
 
 - Each `make.broken` has as many tries as every other call. Before, it went on with what the calls before it had left. After some of them in one scene, it could throw `REFUSED` where nothing was wrong, or give other values than the first one did. So the same seed can give other ones there now.
 - What you change in place in a made row, such as a tag that you add to its set, also counts after a `make.broken` that showed this row. Before, the next one that you made showed the row as it was.
+
+## @priemskiyyy/faux-zod 0.1.2 - 2026-12-31
+
+- Nothing new here. All packages have the same version.
+
+## @priemskiyyy/faux-effect 0.1.2 - 2026-12-31
+
+- Nothing new here. All packages have the same version.
+
+## @priemskiyyy/faux-faker 0.1.2 - 2026-12-31
+
+- Nothing new here. All packages have the same version.
 
 ## @priemskiyyy/faux 0.1.1 - 2026-12-30
 
