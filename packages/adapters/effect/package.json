@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/faux-effect",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The Effect reader for Faux: fake data from your Effect 4 schemas.",
   "type": "module",
   "license": "MIT",
