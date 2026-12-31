@@ -200,6 +200,13 @@ export const core = [
     tests: [STATES],
   },
   {
+    why: "what comes from another realm is an instance of a class",
+    file: internal("isPlain"),
+    before: "Object.getPrototypeOf(prototype) === null",
+    after: "prototype === Object.prototype",
+    tests: [SAID],
+  },
+  {
     why: "a plain text is an id of the only one who has it",
     file: internal("Owners"),
     before: "if (only !== null && isMeant(spot, claim, only)) {",
