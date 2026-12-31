@@ -1,5 +1,10 @@
 # Changelog
 
+## @priemskiyyy/faux 0.1.3 - Unreleased
+
+- A plain object of another JavaScript realm is a plain object. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. `make` threw `REFUSED` for such a part. A whole copy of a made customer did not throw, but `customerId` next to it was the id of somebody else. A finished app never has fakes, so only tests are affected.
+- A Date, a Set and a Map of another realm are refused as before, because Zod and Effect take only their own.
+
 ## @priemskiyyy/faux 0.1.2 - 2026-12-31
 
 - Each `make.broken` has as many tries as every other call. Before, it went on with what the calls before it had left. After some of them in one scene, it could throw `REFUSED` where nothing was wrong, or give other values than the first one did. So the same seed can give other ones there now.

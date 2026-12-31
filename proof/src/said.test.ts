@@ -1,8 +1,9 @@
+import { runInNewContext } from "node:vm";
 import { about, Faux } from "@priemskiyyy/faux";
 import { effect } from "@priemskiyyy/faux-effect";
 import { zod } from "@priemskiyyy/faux-zod";
 import { Schema } from "effect";
-import { describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 import { z } from "zod/v4";
 
 const read = zod();
@@ -104,6 +105,54 @@ describe("what is said of one thing in two places", () => {
     );
 
     expect(stamp).toEqual({ id: ada.id, name: "Ada", color: "red" });
+  });
+});
+
+describe("what comes from another realm", () => {
+  const address = z.object({ city: z.string(), zip: z.string() });
+  const Person = Customer.extend({ address });
+  const by = Person;
+  const Order = z.object({ id: z.string(), customerId: CustomerId, by });
+  const faux = new Faux({ read, from: { CustomerId, Person, Order } });
+
+  let { make, made } = faux.scene();
+
+  beforeEach(() => {
+    ({ make, made } = faux.scene());
+  });
+
+  /** Like `response.json()` in a test with Jest. */
+  const readElsewhere = (source: string): unknown =>
+    runInNewContext(`(${source})`);
+
+  const makeUntyped = (...given: unknown[]): unknown =>
+    Reflect.apply(make, undefined, given);
+
+  test("is filled up like any other part", () => {
+    const said = readElsewhere('{ address: { city: "Berlin" } }');
+
+    expect(makeUntyped(Person, said)).toMatchObject({
+      address: { city: "Berlin", zip: "zip 1" },
+    });
+  });
+
+  test("is still the one that was made, when it is a copy of it", () => {
+    const person = make(Person);
+    const copy = readElsewhere(JSON.stringify(person));
+
+    expect(makeUntyped(Order, { by: copy })).toMatchObject({
+      customerId: person.id,
+      by: person,
+    });
+    expect(made(Person)).toEqual([person]);
+  });
+
+  test("is refused where it is a date or an instance of a class", () => {
+    for (const source of ["new Date(0)", "new (class Berlin {})()"]) {
+      const said = { address: readElsewhere(source) };
+
+      expect(() => makeUntyped(Person, said)).toThrow("address");
+    }
   });
 });
 
